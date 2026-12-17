@@ -2,7 +2,7 @@
 (function(){let m;try{m=localStorage.getItem("garden-theme")}catch(e){}
   document.documentElement.dataset.theme=m||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")})();
 
-fetch("data.json?v=fc30845d").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(DATA=>{
+fetch("data.json?v=06d3fecc").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(DATA=>{
 const NS="http://www.w3.org/2000/svg";
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const REG=["Northeast","Midwest","South","West"];
@@ -224,7 +224,7 @@ function regionTable(c,cur){
 }
 function gender_(f,m){const t=f+m||1;return `<div class="gsplit"><i style="flex:${f};background:var(--women)"></i><i style="flex:${m};background:var(--men)"></i></div>
   <div class="glab"><span><i style="background:var(--women)"></i>Women ${pct(f/t)} <small>(${f})</small></span><span><i style="background:var(--men)"></i>Men ${pct(m/t)} <small>(${m})</small></span></div>`}
-const head=(k,name)=>`<div class="top"><span class="k">${k}</span><button class="x" aria-label="Close details">×</button></div><div class="nm">${esc(name)}</div>`;
+const head=(k,name)=>`<div class="top"><span class="k">${k}</span></div><div class="nm">${esc(name)}</div>`;
 
 function panelPetal(ci,j){
   const c=S.cats[ci],p=c.petals[j],pa=A.cats[ci].petals[j],u=cmpUS(p,c);
@@ -253,20 +253,26 @@ function panelCat(ci){
 /* ---------- controller ---------- */
 const tip=document.getElementById("tip"), panel=document.getElementById("panel");
 let sel=null, hov=null;
-function placeTip(x,y){const w=tip.offsetWidth,h=tip.offsetHeight,m=12,right=sel?panel.getBoundingClientRect().left:innerWidth;
-  let L=x+18,T=y+14;if(L+w>right-m)L=x-w-18;if(L<m)L=m;if(T+h>innerHeight-m)T=innerHeight-h-m;tip.style.left=L+"px";tip.style.top=T+"px"}
-function showTip(kind,ci,j,x,y){hov={kind,ci,j};tip.innerHTML=kind==="petal"?tipPetal(ci,j):tipCat(ci);placeTip(x,y);tip.classList.add("show");setActive(ci,kind==="petal"?j:null)}
-function hideTip(){hov=null;tip.classList.remove("show");restoreActive()}
-function openPanel(kind,ci,j){sel={kind,ci,j};hideTip();panel.innerHTML=kind==="petal"?panelPetal(ci,j):panelCat(ci);panel.scrollTop=0;
-  panel.classList.add("open");panel.setAttribute("aria-hidden","false");setActive(ci,kind==="petal"?j:null);panel.querySelector(".x").focus({preventScroll:true})}
-function closePanel(){if(!sel)return;sel=null;panel.classList.remove("open");panel.setAttribute("aria-hidden","true");restoreActive()}
-function restoreActive(){if(sel)setActive(sel.ci,sel.kind==="petal"?sel.j:null);else clearActive()}
-// compatibility for notes, filters and replay
-function show(kind,ci,j,x,y,pin){pin?openPanel(kind,ci,j):showTip(kind,ci,j,x,y)}
-function hide(force){hideTip();if(force)closePanel()}
-panel.addEventListener("click",e=>{e.stopPropagation();if(e.target.closest(".x"))closePanel()});
-document.addEventListener("click",e=>{if(sel&&!e.target.closest(".controls"))closePanel()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){hideTip();closePanel()}});
+function placeTip(x,y){
+  panel.style.transform="none";const nw=panel.offsetWidth,nh=panel.offsetHeight,m=12;
+  const s=Math.min(1,(innerHeight-2*m)/nh,(innerWidth-2*m)/nw),w=nw*s,h=nh*s;
+  let L=x+20,T=y-h/2;if(L+w>innerWidth-m)L=x-w-20;if(L<m)L=m;
+  if(T<m)T=m;if(T+h>innerHeight-m)T=innerHeight-h-m;
+  panel.style.left=L+"px";panel.style.top=T+"px";panel.style.transform=s<1?`scale(${s})`:"none"}
+function showTip(kind,ci,j,x,y){
+  const same=hov&&hov.kind===kind&&hov.ci===ci&&hov.j===j;hov={kind,ci,j};
+  if(!same)panel.innerHTML=kind==="petal"?panelPetal(ci,j):panelCat(ci);
+  placeTip(x,y);panel.classList.add("open");panel.setAttribute("aria-hidden","false");setActive(ci,kind==="petal"?j:null)}
+function hideTip(){hov=null;panel.classList.remove("open");panel.setAttribute("aria-hidden","true");clearActive()}
+function restoreActive(){clearActive()}
+// Notes, keyboard and filters use these. There is no side bar now: both show the hover tooltip.
+function showAt(kind,ci,j,elm){const b=elm.getBoundingClientRect();showTip(kind,ci,j,b.right,b.top+b.height/2)}
+function openPanel(kind,ci,j){const f=FL[ci];showAt(kind,ci,j,kind==="petal"?f.petals[j].pg:f.stamen)}
+function closePanel(){hideTip()}
+function show(kind,ci,j,x,y,pin){showTip(kind,ci,j,x,y)}
+function hide(force){hideTip()}
+document.addEventListener("click",e=>{if(hov&&!e.target.closest(".petal-g,.hit,.notes"))hideTip()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hideTip()});
 addEventListener("scroll",()=>{if(hov)hideTip()},{passive:true});
 
 function setActive(ci,j){
@@ -282,16 +288,15 @@ function wire(){
       P.addEventListener("pointerenter",e=>showTip("petal",ci,j,e.clientX,e.clientY));
       P.addEventListener("pointermove",e=>{if(hov&&hov.kind==="petal"&&hov.ci===ci&&hov.j===j)placeTip(e.clientX,e.clientY)});
       P.addEventListener("pointerleave",hideTip);
-      P.addEventListener("click",e=>{e.stopPropagation();openPanel("petal",ci,j)});
-      P.addEventListener("focus",()=>{const b=P.getBoundingClientRect();showTip("petal",ci,j,b.right,b.top)});
+      P.addEventListener("click",e=>{e.stopPropagation();showTip("petal",ci,j,e.clientX,e.clientY)});
+      P.addEventListener("focus",()=>showAt("petal",ci,j,P));
       P.addEventListener("blur",hideTip);
-      P.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPanel("petal",ci,j)}});
     });
     [f.hit,f.stamen].forEach(t=>{
       t.addEventListener("pointerenter",e=>showTip("cat",ci,null,e.clientX,e.clientY));
       t.addEventListener("pointermove",e=>{if(hov&&hov.kind==="cat"&&hov.ci===ci)placeTip(e.clientX,e.clientY)});
       t.addEventListener("pointerleave",hideTip);
-      t.addEventListener("click",e=>{e.stopPropagation();openPanel("cat",ci,null)});
+      t.addEventListener("click",e=>{e.stopPropagation();showTip("cat",ci,null,e.clientX,e.clientY)});
     });
   });
 }

@@ -121,15 +121,16 @@ button:focus-visible,.petal-g:focus-visible,.marker:focus-visible{outline:2px so
 #tip .d{font-size:12px;color:var(--faint);margin-top:7px}
 
 /* side panel (click) */
-#panel{position:fixed;top:0;right:0;bottom:0;width:min(392px,100vw);z-index:30;background:var(--panelbg);border-left:1px solid var(--edge);
-  box-shadow:-24px 0 60px var(--sh);transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.7,.2,1);overflow-y:auto;color:var(--ink)}
-#panel.open{transform:none}
+/* Rich hover tooltip: it follows the cursor and scales down to fit short windows. */
+#panel{position:fixed;left:0;top:0;width:392px;z-index:30;background:var(--panelbg);border:1px solid var(--edge);border-radius:10px;
+  box-shadow:0 18px 50px var(--sh2);pointer-events:none;opacity:0;transform-origin:0 0;transition:opacity .12s ease;color:var(--ink)}
+#panel.open{opacity:1}
 /* The panel scrolls with the wheel, touch and keys, but shows no scroll bar. */
 #panel{scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior:contain}
 #panel::-webkit-scrollbar,html::-webkit-scrollbar{display:none}
 html{scrollbar-width:none}
 #tip{overflow:hidden}
-#panel .in{min-height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:24px 26px 26px}
+#panel .in{display:flex;flex-direction:column;gap:14px;padding:20px 22px 20px}
 #panel h4:first-child{margin-top:0}
 #panel .top{display:flex;justify-content:space-between;align-items:baseline}
 #panel .k{font-size:14px;color:var(--mute)}

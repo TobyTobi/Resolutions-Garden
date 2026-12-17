@@ -8,7 +8,7 @@ Each flower is one resolution category. Its four petals are the US regions:
 - **Petal colour:** the region's share of the category.
 - **Stem height:** the share of the category's tweets posted on 31 December or 1 January.
 
-Hover a petal or a flower for a short summary. Click for a side panel with the region table, the gender split and tweets per day. Use the chips to focus on a region or to show only tweets by women or men. The sun and moon button changes between dark and light mode.
+Hover over a petal or a flower for a tooltip with the region table, the gender split and tweets per day. Use the chips to focus on a region or to show only tweets by women or men. The sun and moon button changes between dark and light mode.
 
 ## Files
 
