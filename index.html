@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A garden of resolutions: New Year resolution tweets from the US, 21 December 2014 to 2 January 2015, drawn as ten flowers.">
+<title>A garden of resolutions</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page"><div class="frame">
+  <header>
+    <div>
+      <div class="eyebrow">US tweets tagged <b>#NewYearsResolution</b>, 21 December 2014 to 2 January 2015</div>
+      <h1>A garden of resolutions</h1>
+    </div>
+    <div class="dek">Each flower is one kind of promise. Its four petals are the US regions, and its stem shows who waited until the last two days.</div>
+  </header>
+  <div class="controls">
+    <div class="groups">
+      <div class="group"><span class="lbl">Region</span><div class="seg" id="segRegion"></div></div>
+      <div class="group"><span class="lbl">Written by</span><div class="seg" id="segGender"></div></div>
+    </div>
+    <div class="tools">
+      <div class="howto">
+        <button class="tool" aria-haspopup="dialog"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor"/><path d="M7 6.2v3.6M7 4.2v.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>How to read</button>
+        <div class="pop" role="dialog" aria-label="How to read the garden">
+          <div class="pop-in">
+            <div><svg id="legend" viewBox="0 0 340 290"></svg></div>
+            <div>
+              <h3>How to read</h3>
+              <p><b>Length:</b> the share of the region's tweets.</p>
+              <p><b>Colour:</b> the region's share of the category. <span id="rampWord">Paler means larger.</span></p>
+              <div class="ramp" id="ramp"></div><div class="rampl"><span>12% or less</span><span>40% or more</span></div>
+              <p style="margin-top:12px"><b>Stem:</b> the share posted on 31 Dec or 1 Jan.</p>
+              <p>Hover for a summary. Click for details.</p>
+            </div>
+            <div>
+              <h3>Worth a look</h3>
+              <ul class="notes" id="notes"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="tool" id="replay"><svg width="13" height="13" viewBox="0 0 12 12"><path d="M10 6a4 4 0 1 1-1.2-2.9M10 1.5v2.6H7.4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>Replay</button>
+      <button class="tool" id="theme" aria-pressed="false"></button>
+    </div>
+  </div>
+  <svg id="garden" class="garden" viewBox="0 0 1000 790" role="img" aria-label="Ten flowers, one for each resolution category"></svg>
+</div></div>
+<div id="tip" aria-hidden="true"></div>
+<aside id="panel" role="dialog" aria-label="Details" aria-hidden="true"></aside>
+
+<script src="app.js"></script>
+</body>
+</html>
