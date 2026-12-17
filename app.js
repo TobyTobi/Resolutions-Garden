@@ -2,7 +2,7 @@
 (function(){let m;try{m=localStorage.getItem("garden-theme")}catch(e){}
   document.documentElement.dataset.theme=m||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")})();
 
-fetch("data.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(DATA=>{
+fetch("data.json?v=fee2c65c").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(DATA=>{
 const NS="http://www.w3.org/2000/svg";
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const REG=["Northeast","Midwest","South","West"];
@@ -40,7 +40,7 @@ function tone(v){
 /* ---------- scales (fixed across filters) ---------- */
 const MAXS=Math.max(...Object.values(DATA.slices).flatMap(s=>s.cats.flatMap(c=>c.petals.map(p=>p.share))));
 const PL=s=>Math.max(13,120*Math.sqrt(s/MAXS));
-const STEM=l=>300*l;
+const STEM=l=>360*l;
 const FAN=[-51,-17,17,51];
 
 function petalD(L){const W=L*.44;return `M0 0 C${W*.55} ${-L*.12} ${W*1.02} ${-L*.5} ${W*.82} ${-L*.82} Q${W*.52} ${-L*1.02} ${W*.14} ${-L*.97} Q${W*.05} ${-L*.92} 0 ${-L*.9} Q${-W*.05} ${-L*.92} ${-W*.14} ${-L*.97} Q${-W*.52} ${-L*1.02} ${-W*.82} ${-L*.82} C${-W*1.02} ${-L*.5} ${-W*.55} ${-L*.12} 0 0Z`}
@@ -128,12 +128,12 @@ function renderSummary(){
 
 /* ---------- garden ---------- */
 const G=document.getElementById("garden");
-const COLW=192, X0=114, ROWS=[365,735];
+const COLW=206, X0=114, ROWS=[374,842];
 const TILT=[6,10,4,8,12,5,9,7,11,6], BEND=[22,30,18,34,24,28,20,32,26,22];
 let FL=[], MK=[];
 function buildGarden(){
   G.innerHTML="";UID=0;const GD=defsFor(G);
-  ROWS.forEach(y=>el("line",{class:"ground",x1:0,x2:1000,y1:y,y2:y},G));
+  ROWS.forEach(y=>el("line",{class:"ground",x1:0,x2:1066,y1:y,y2:y},G));
   FL=S.cats.map((c,i)=>{
     const x=X0+(i%5)*COLW, y=ROWS[Math.floor(i/5)];
     const f=drawFlower(G,GD,c,x,y,{bend:BEND[i],tilt:TILT[i],side:i%2?1:-1});
@@ -315,7 +315,7 @@ function setGender(v,fromUI){
 function drawLegend(){
   const S2=document.getElementById("legend");S2.innerHTML="";const D=defsFor(S2);const keep=UID;UID=90000;
   const rp=ramp().map(rgb);document.getElementById("rampWord").textContent=THEME==="light"?"Deeper means larger.":"Paler means larger.";document.getElementById("ramp").style.background=`linear-gradient(90deg,${rp[0]},${rp[1]} 50%,${rp[2]})`;
-  const ex={cat:"Example",n:400,nat:.16,late:.62,petals:REG.map((r,k)=>({r,share:.16,rshare:[.14,.21,.30,.38][k],f:50,m:50,n:100}))};
+  const ex={cat:"Example",n:400,nat:.16,late:.52,petals:REG.map((r,k)=>({r,share:.16,rshare:[.14,.21,.30,.38][k],f:50,m:50,n:100}))};
   const f=drawFlower(S2,D,ex,128,282,{bend:26,tilt:0,side:-1,hit:false,interactive:false});
   f.vals.forEach(v=>v.remove());
   const t=(x,y,s,cl="lg-t",a="start")=>{const e=el("text",{class:cl,x,y,"text-anchor":a},S2);e.textContent=s;return e};

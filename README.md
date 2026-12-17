@@ -40,13 +40,13 @@ Then visit http://localhost:8000.
 1. Open a dashboard in Tableau Desktop or in Tableau Cloud web authoring.
 2. Drag a **Web Page** object from the Objects pane onto the dashboard.
 3. Paste the GitHub Pages URL from step 4 above.
-4. Give the object at least 1,100 px of width and 1,100 px of height, so the garden and the side panel have space.
+4. Size the object to 1440 × 1440 px. The viz fills the object edge to edge, and the garden grows or shrinks to fit the height.
 
 On Tableau Server or Tableau Cloud, an administrator must allow web page objects for the site. If the object stays blank, ask your administrator to check this setting.
 
 ## Data
 
-Source: `New_Year_Resolutions.csv` (5,002 tweets). The `tweet_id` and `retweet_count` columns are not used. The tweet text was cleaned: broken emoji and apostrophe characters, HTML entities and t.co links were removed. Duplicate tweets are removed from the signature words.
+Source: Kaggle, `New_Year_Resolutions.csv` (5,002 tweets). Made for Makeover Monday Week 50. The `tweet_id` and `retweet_count` columns are not used. The tweet text was cleaned: broken emoji and apostrophe characters, HTML entities and t.co links were removed. Duplicate tweets are removed from the signature words.
 
 ## Fonts
 
