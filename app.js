@@ -11,7 +11,6 @@ const short=c=>SHORT[c]||c;
 const DAYS=DATA.days, PEAK=[DAYS.indexOf("2014-12-31"),DAYS.indexOf("2015-01-01")];
 const pct=(v,dp)=>(v*100).toFixed(dp??(v<.1?1:0))+"%";
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const cleanQ=s=>s.replace(/^(?:RT\s+)?(?:@\w+[:,]?\s+)+/,"");
 function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 
 let gender="all", focus=null, S=DATA.slices.all;
@@ -194,7 +193,7 @@ function tipCat(ci){const c=S.cats[ci];
 
 /* ---------- panel parts ---------- */
 function chart(series){
-  const w=338,h=96,pb=16,pt=16,n=DAYS.length,X=i=>3+i*(w-6)/(n-1);
+  const w=338,h=106,pb=18,pt=18,n=DAYS.length,X=i=>3+i*(w-6)/(n-1);
   const ymax=Math.max(1,...series.flatMap(s=>s.v)),Y=v=>h-pb-(v/ymax)*(h-pb-pt);
   const x0=X(PEAK[0]-.5),x1=X(PEAK[1]+.5);
   let s=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true" style="display:block">`;
@@ -207,12 +206,12 @@ function chart(series){
     s+=`<path d="M${pts.join("L")}" fill="none" stroke="${se.c}" stroke-width="2" stroke-linejoin="round"/>`;
     se.v.forEach((v,i)=>{if(v>pk.v)pk={v,i}})});
   const L=X(pk.i)>140;
-  s+=`<circle cx="${X(pk.i)}" cy="${Y(pk.v)}" r="3.5" fill="${P_().dot}" stroke="${P_().dotRing}" stroke-width="2"/><text x="${X(pk.i)+(L?-8:8)}" y="${Y(pk.v)+4}" font-size="12.5" fill="${P_().dot}" text-anchor="${L?"end":"start"}">${pk.v} on ${dayName(pk.i)}</text>`;
-  s+=`<text x="1" y="${h-2}" font-size="12" fill="${P_().axis}">21 Dec</text><text x="${w-1}" y="${h-2}" font-size="12" fill="${P_().axis}" text-anchor="end">2 Jan</text>`;
+  s+=`<circle cx="${X(pk.i)}" cy="${Y(pk.v)}" r="3.5" fill="${P_().dot}" stroke="${P_().dotRing}" stroke-width="2"/><text x="${X(pk.i)+(L?-8:8)}" y="${Y(pk.v)+4}" font-size="13.5" fill="${P_().dot}" text-anchor="${L?"end":"start"}">${pk.v} on ${dayName(pk.i)}</text>`;
+  s+=`<text x="1" y="${h-2}" font-size="13" fill="${P_().axis}">21 Dec</text><text x="${w-1}" y="${h-2}" font-size="13" fill="${P_().axis}" text-anchor="end">2 Jan</text>`;
   return s+"</svg>";
 }
 function miniFlower(c,cur){
-  let s=`<svg width="118" height="84" viewBox="-59 -78 118 84" aria-hidden="true">`;
+  let s=`<svg width="128" height="91" viewBox="-59 -78 118 84" aria-hidden="true">`;
   [0,3,1,2].forEach(j=>{const q=c.petals[j];s+=`<g transform="rotate(${FAN[j]})"><path d="${petalD(PL(q.share)*.6)}" fill="${tone(q.rshare).base}" opacity="${!cur||q.r===cur?1:.4}" ${q.r===cur?`stroke="${P_().hot}" stroke-width="1.2"`:""}/></g>`});
   return s+`<circle r="3.2" fill="${P_().stamen[1]}" stroke="${P_().stamen[0]}" stroke-width=".8"/></svg>`;
 }
@@ -224,31 +223,30 @@ function regionTable(c,cur){
 }
 function gender_(f,m){const t=f+m||1;return `<div class="gsplit"><i style="flex:${f};background:var(--women)"></i><i style="flex:${m};background:var(--men)"></i></div>
   <div class="glab"><span><i style="background:var(--women)"></i>Women ${pct(f/t)} <small>(${f})</small></span><span><i style="background:var(--men)"></i>Men ${pct(m/t)} <small>(${m})</small></span></div>`}
-const tweets=qs=>`<ul class="tw">${qs.map(q=>`<li>“${esc(cleanQ(q))}”</li>`).join("")}</ul>`;
 const head=(k,name)=>`<div class="top"><span class="k">${k}</span><button class="x" aria-label="Close details">×</button></div><div class="nm">${esc(name)}</div>`;
 
 function panelPetal(ci,j){
   const c=S.cats[ci],p=c.petals[j],pa=A.cats[ci].petals[j],u=cmpUS(p,c);
   let pk=0;p.daily.forEach((v,i)=>{if(v>p.daily[pk])pk=i});
-  return `<div class="in">${head(`${p.r}, ${ord(p.rank)} of 4 regions`,c.cat)}
+  return `<div class="in"><div class="blk">${head(`${p.r}, ${ord(p.rank)} of 4 regions`,c.cat)}
     <div class="hero"><div><div class="big">${pct(p.share,1)}</div><div class="sub">of ${p.r} tweets${who()} <span>(${p.n.toLocaleString()} of ${S.regionN[p.r].toLocaleString()})</span></div></div>${miniFlower(c,p.r)}</div>
-    <p class="say">${u.text[0].toUpperCase()+u.text.slice(1)}, index ${u.idx}. The ${p.r} wrote <b>${pct(p.rshare)}</b> of all ${esc(short(c.cat).toLowerCase())} tweets${who()}.</p>
-    <h4>By region</h4>${regionTable(c,p.r)}
-    <h4>Who wrote it <span>all tweets, ${p.r}</span></h4>${gender_(pa.f,pa.m)}
-    <div class="facts"><div><b>${lastTwo(p.daily,p.n)}</b>on 31 Dec or 1 Jan</div><div><b>${p.daily[pk]}</b>on ${dayName(pk)}, the busiest day</div></div>
-    <h4>Tweets per day <span>shaded: 31 Dec and 1 Jan</span></h4>${chart([{v:p.daily,c:tone(p.rshare).base}])}
-    <h4>In their words <span>${p.q.length} tweets</span></h4>${tweets(p.q)}</div>`;
+    <p class="say">${u.text[0].toUpperCase()+u.text.slice(1)}, index ${u.idx}. The ${p.r} wrote <b>${pct(p.rshare)}</b> of all ${esc(short(c.cat).toLowerCase())} tweets${who()}.</p></div>
+    <div class="blk"><h4>By region</h4>${regionTable(c,p.r)}</div>
+    <div class="blk"><h4>Who wrote it <span>all tweets, ${p.r}</span></h4>${gender_(pa.f,pa.m)}
+    <div class="facts"><div><b>${lastTwo(p.daily,p.n)}</b>on 31 Dec or 1 Jan</div><div><b>${p.daily[pk]}</b>busiest day, ${dayName(pk)}</div></div></div>
+    <div class="blk"><h4>Tweets per day</h4>${chart([{v:p.daily,c:tone(p.rshare).base}])}<div class="pcap">Shaded: 31 Dec and 1 Jan.</div></div></div>`;
 }
 function panelCat(ci){
   const c=S.cats[ci],ca=A.cats[ci];
   const series=gender==="all"?[{v:c.dF,c:P_().women},{v:c.dM,c:P_().men}]:[{v:gender==="female"?c.dF:c.dM,c:gender==="female"?P_().women:P_().men}];
-  return `<div class="in">${head(`${ord(A.cats.indexOf(ca)+1)} of 10 categories`,c.cat)}
+  const tot=c.dF.map((v,i)=>v+c.dM[i]),dl=gender==="all"?tot:gender==="female"?c.dF:c.dM;let pk=0;dl.forEach((v,i)=>{if(v>dl[pk])pk=i});
+  return `<div class="in"><div class="blk">${head(`${ord(A.cats.indexOf(ca)+1)} of 10 categories`,c.cat)}
     <div class="hero"><div><div class="big">${c.n.toLocaleString()}</div><div class="sub">tweets${who()} <span>(${pct(c.nat,1)} of all)</span></div></div>${miniFlower(c,null)}</div>
-    <p class="say"><b>${pct(c.late)}</b> of these tweets came on New Year's Eve or New Year's Day. Its signature words are <span class="words">${c.tags.map(x=>esc(x[0])).join(", ")}</span>.</p>
-    <h4>By region</h4>${regionTable(c,null)}
-    <h4>Who wrote it <span>all tweets</span></h4>${gender_(ca.f,ca.m)}
-    <h4>Tweets per day <span>${gender==="all"?`<span style="color:var(--women)">women</span>, <span style="color:var(--men)">men</span>, `:""}shaded: 31 Dec and 1 Jan</span></h4>${chart(series)}
-    <h4>In their words <span>${c.q.length} tweets</span></h4>${tweets(c.q)}</div>`;
+    <p class="say"><b>${pct(c.late)}</b> of these tweets came on New Year's Eve or New Year's Day. Its signature words are <span class="words">${c.tags.map(x=>esc(x[0])).join(", ")}</span>.</p></div>
+    <div class="blk"><h4>By region</h4>${regionTable(c,null)}</div>
+    <div class="blk"><h4>Who wrote it <span>all tweets</span></h4>${gender_(ca.f,ca.m)}
+    <div class="facts"><div><b>${pct(c.late)}</b>on 31 Dec or 1 Jan</div><div><b>${dl[pk]}</b>busiest day, ${dayName(pk)}</div></div></div>
+    <div class="blk"><h4>Tweets per day ${gender==="all"?`<span><span style="color:var(--women)">women</span>, <span style="color:var(--men)">men</span></span>`:""}</h4>${chart(series)}<div class="pcap">Shaded: 31 Dec and 1 Jan.</div></div></div>`;
 }
 
 /* ---------- controller ---------- */

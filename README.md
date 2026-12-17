@@ -8,14 +8,14 @@ Each flower is one resolution category. Its four petals are the US regions:
 - **Petal colour:** the region's share of the category.
 - **Stem height:** the share of the category's tweets posted on 31 December or 1 January.
 
-Hover a petal or a flower for a short summary. Click for a side panel with the region table, the gender split, tweets per day and five sample tweets. Use the chips to focus on a region or to show only tweets by women or men. The sun and moon button changes between dark and light mode.
+Hover a petal or a flower for a short summary. Click for a side panel with the region table, the gender split and tweets per day. Use the chips to focus on a region or to show only tweets by women or men. The sun and moon button changes between dark and light mode.
 
 ## Files
 
 - `index.html`: page shell
 - `app.js`: rendering and interaction (plain JavaScript, no build step, no dependencies)
 - `styles.css`: styling, with the dark and light colour sets
-- `data.json`: the aggregated data (all tweets, women only and men only), with the sample tweets
+- `data.json`: the aggregated data (all tweets, women only and men only)
 - `.nojekyll`: tells GitHub Pages to serve the files as they are
 
 ## Run locally
@@ -46,7 +46,7 @@ On Tableau Server or Tableau Cloud, an administrator must allow web page objects
 
 ## Data
 
-Source: `New_Year_Resolutions.csv` (5,002 tweets). The `tweet_id` and `retweet_count` columns are not used. The tweet text was cleaned: broken emoji and apostrophe characters, HTML entities and t.co links were removed. Sample tweets with profanity are left out, and duplicate tweets are removed from the signature words.
+Source: `New_Year_Resolutions.csv` (5,002 tweets). The `tweet_id` and `retweet_count` columns are not used. The tweet text was cleaned: broken emoji and apostrophe characters, HTML entities and t.co links were removed. Duplicate tweets are removed from the signature words.
 
 ## Fonts
 
