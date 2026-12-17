@@ -2,7 +2,7 @@
 (function(){let m;try{m=localStorage.getItem("garden-theme")}catch(e){}
   document.documentElement.dataset.theme=m||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")})();
 
-fetch("data.json?v=fee2c65c").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(DATA=>{
+fetch("data.json?v=fc30845d").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(DATA=>{
 const NS="http://www.w3.org/2000/svg";
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const REG=["Northeast","Midwest","South","West"];
@@ -128,7 +128,8 @@ function renderSummary(){
 
 /* ---------- garden ---------- */
 const G=document.getElementById("garden");
-const COLW=206, X0=114, ROWS=[374,842];
+/* Five equal columns across the 1066-unit width. Each stem sits at the centre of its column. */
+const COLW=1066/5, X0=COLW/2, ROWS=[374,842];
 const TILT=[6,10,4,8,12,5,9,7,11,6], BEND=[22,30,18,34,24,28,20,32,26,22];
 let FL=[], MK=[];
 function buildGarden(){
@@ -137,8 +138,8 @@ function buildGarden(){
   FL=S.cats.map((c,i)=>{
     const x=X0+(i%5)*COLW, y=ROWS[Math.floor(i/5)];
     const f=drawFlower(G,GD,c,x,y,{bend:BEND[i],tilt:TILT[i],side:i%2?1:-1});
-    el("text",{class:"name",x:x-14,y:y+29},f.g).textContent=short(c.cat);
-    const mt=el("text",{class:"meta",x:x-14,y:y+47},f.g);
+    el("text",{class:"name",x,y:y+29,"text-anchor":"middle"},f.g).textContent=short(c.cat);
+    const mt=el("text",{class:"meta",x,y:y+47,"text-anchor":"middle"},f.g);
     if(gender==="all"){const fw=c.f/(c.f+c.m);mt.innerHTML=`${c.n.toLocaleString()} tweets, <tspan class="${fw>=.5?"w":"m"}">${pct(fw>=.5?fw:1-fw)} ${fw>=.5?"women":"men"}</tspan>`}
     else mt.innerHTML=`${c.n.toLocaleString()} tweets by <tspan class="${gender==="female"?"w":"m"}">${gender==="female"?"women":"men"}</tspan>`;
     f.c=c;return f;
